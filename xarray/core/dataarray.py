@@ -937,7 +937,7 @@ class DataArray(
         return self.variable.to_numpy()
 
     def as_numpy(self) -> Self:
-        """Coerces wrapped data and coordinates into numpy arrays, returning a DataArray.
+        """Coerces wrapped data and unindexed coordinates into numpy arrays, returning a DataArray.
 
         See Also
         --------
@@ -946,7 +946,10 @@ class DataArray(
         DataArray.values
         DataArray.data
         """
-        coords = {k: v.as_numpy() for k, v in self._coords.items()}
+        coords = {
+            k: v if k in self._indexes else v.as_numpy()
+            for k, v in self._coords.items()
+        }
         return self._replace(self.variable.as_numpy(), coords, indexes=self._indexes)
 
     @property

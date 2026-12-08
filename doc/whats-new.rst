@@ -28,6 +28,8 @@ Bug Fixes
 ~~~~~~~~~
 - :py:meth:`Dataset.plot.quiver` now aligns hue values with the plotted vectors,
   so missing hue values mask the correct arrows (:issue:`8928`).
+- :py:meth:`DataArray.as_numpy` and :py:meth:`Dataset.as_numpy` leave indexed
+  coordinates intact, so MultiIndex values remain MultiIndex values (:issue:`8001`).
 
 
 Documentation

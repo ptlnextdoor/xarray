@@ -7996,6 +7996,18 @@ class TestNumpyCoercion:
         np.testing.assert_equal(da.to_numpy(), np.array([1, 2, 3]))
         np.testing.assert_equal(da["lat"].to_numpy(), np.array([4, 5, 6]))
 
+    def test_as_numpy_preserves_multiindex(self) -> None:
+        da = xr.DataArray(
+            np.arange(6),
+            dims="r",
+            coords={"x": ("r", [0, 0, 1, 1, 2, 2]), "y": ("r", [0, 1] * 3)},
+        ).set_index(r=["x", "y"])
+
+        result = da.as_numpy()
+
+        assert isinstance(result["r"].to_index(), pd.MultiIndex)
+        assert result["x"].variable is da["x"].variable
+
     def test_to_numpy(self) -> None:
         arr = np.array([1, 2, 3])
         da = xr.DataArray(arr, dims="x", coords={"lat": ("x", [4, 5, 6])})

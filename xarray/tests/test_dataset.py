@@ -8906,6 +8906,17 @@ class TestNumpyCoercion:
 
         assert_identical(ds.as_numpy(), ds)
 
+    def test_as_numpy_preserves_multiindex(self) -> None:
+        ds = xr.Dataset(
+            {"data": ("r", np.arange(6))},
+            coords={"x": ("r", [0, 0, 1, 1, 2, 2]), "y": ("r", [0, 1] * 3)},
+        ).set_index(r=["x", "y"])
+
+        result = ds.as_numpy()
+
+        assert isinstance(result["r"].to_index(), pd.MultiIndex)
+        assert result["x"].variable is ds["x"].variable
+
     @requires_dask
     def test_from_dask(self) -> None:
         ds = xr.Dataset({"a": ("x", [1, 2, 3])}, coords={"lat": ("x", [4, 5, 6])})
